@@ -121,6 +121,8 @@
         // Don't route gameplay keys while the donate modal is open — its own
         // Escape handler should be the only consumer.
         if (donateOpen) return;
+        // Same for the aboutme widget: Escape closes it, arrows step its links.
+        if (e.defaultPrevented || (e.key === 'Escape' && e.target.localName === 'aboutme-widget')) return;
         if (e.key === 'Escape') { onLevels(); return; }
         if (e.key === 'r' || e.key === 'R') { restart(); return; }
         if (e.key === 'u' || e.key === 'U' || e.key === 'z' || e.key === 'Z') { undo(); return; }

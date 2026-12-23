@@ -42,6 +42,8 @@
     }
 
     function onKey(e) {
+        // Escape closes the aboutme widget and arrows step its links.
+        if (e.defaultPrevented || (e.key === 'Escape' && e.target.localName === 'aboutme-widget')) return;
         if (e.key === 'Escape') { onBack(); }
         else if (e.key === 'ArrowLeft') { changePage(-1); }
         else if (e.key === 'ArrowRight') { changePage(1); }
